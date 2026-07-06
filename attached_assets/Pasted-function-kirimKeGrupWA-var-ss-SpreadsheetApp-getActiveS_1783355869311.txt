@@ -1,0 +1,82 @@
+function kirimKeGrupWA() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getSheetByName("Sheet1"); 
+  
+  var TOKEN_FONNTE = "DjkzkiXeRhVLurUx1aoG"; 
+  var ID_GRUP = "120363418106656137@g.us"; 
+
+  var lastRow = sheet.getLastRow();
+  
+  var tanggalLaporan = sheet.getRange("D1").getDisplayValue(); 
+  
+  if (!tanggalLaporan || tanggalLaporan.trim() === "") {
+    tanggalLaporan = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), "dd-MMM-yyyy");
+  }
+  
+  var isiPesanDetail = "";
+  var jumlahData = 0;
+
+  if (lastRow >= 5) {
+    var numRows = lastRow - 5 + 1;
+    var dataRange = sheet.getRange(5, 1, numRows, 5).getValues();
+    
+    for (var i = 0; i < dataRange.length; i++) {
+      var row = dataRange[i];
+      
+      var idStaff     = row[0];
+      var namaStaff   = row[1];
+      var lokasi      = row[2];
+      var kontrakType = row[3];
+      
+      if (!idStaff || idStaff.toString().trim() === "") continue;
+      
+      jumlahData++;
+      
+      isiPesanDetail += jumlahData + ". *ID:* " + idStaff + "\n" +
+                        "   *Nama:* " + namaStaff + "\n" +
+                        "   *Station:* " + lokasi + "\n" +
+                        "   *Contract Type:* " + kontrakType + "\n" + 
+                        "---------------------------\n";
+    }
+  }
+  
+  var isiPesan = "*DAILY RECAP NO MATCHING EVENT*\n" +
+                 "📅 *Tanggal:* " + tanggalLaporan + "\n" + 
+                 "===============================\n\n";
+                 
+  if (jumlahData === 0) {
+    isiPesan += "_Hari ini tidak ada data No Matching Event (NIHIL)._\n\n";
+  } else {
+    isiPesan += isiPesanDetail;
+  }
+  
+  isiPesan += "\n*Total:* " + jumlahData + " Operator Slonong Boy\n" +
+              "_*Pesan dikirim otomatis By Admin Magang._";
+  
+  var url = "https://api.fonnte.com/send";
+  var payload = {
+    'target': ID_GRUP,
+    'message': isiPesan,
+    'mention': 'all'
+  };
+
+  var options = {
+    "method": "post",
+    "contentType": "application/json",
+    "headers": { "Authorization": TOKEN_FONNTE },
+    "payload": JSON.stringify(payload),
+    "muteHttpExceptions": true
+  };
+  
+  try {
+    var response = UrlFetchApp.fetch(url, options);
+    var resData = JSON.parse(response.getContentText());
+    if (resData.status === true) {
+      console.log("Berhasil! Laporan No Matching Event tanggal " + tanggalLaporan + " telah dikirim.");
+    } else {
+      console.error("Gagal! Respon Fonnte: " + JSON.stringify(resData));
+    }
+  } catch (error) {
+    console.error("Error sistem: " + error.message);
+  }
+}

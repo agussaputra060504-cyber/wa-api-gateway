@@ -1,0 +1,54 @@
+================================================
+  WA API GATEWAY - PANDUAN SETUP WINDOWS
+================================================
+
+SYARAT SEBELUM MULAI:
+- Windows 10 atau 11
+- Koneksi internet aktif
+
+================================================
+LANGKAH 1: Install Node.js (SEKALI SAJA)
+================================================
+1. Buka https://nodejs.org
+2. Klik tombol "LTS" (versi stabil)
+3. Install seperti biasa (Next > Next > Finish)
+
+================================================
+LANGKAH 2: Jalankan Setup (SEKALI SAJA)
+================================================
+1. Klik kanan file "setup.bat" 
+2. Pilih "Run as administrator"
+3. Tunggu sampai selesai (3-5 menit)
+
+================================================
+LANGKAH 3: Jalankan Server (SETIAP KALI PAKAI)
+================================================
+1. Double-click file "start-gateway.bat"
+2. Akan muncul 2 jendela:
+   - Jendela server (warna hitam - jangan ditutup)
+   - Jendela tunnel (menampilkan URL publik)
+3. Salin URL yang ada tulisan "trycloudflare.com"
+   Contoh: https://abc-xyz-123.trycloudflare.com
+
+================================================
+LANGKAH 4: Update Google Apps Script
+================================================
+Ganti API_URL di script Anda:
+var API_URL = "https://abc-xyz-123.trycloudflare.com/api/wa/messages/send";
+
+================================================
+LANGKAH 5: Buat Sesi WhatsApp (PERTAMA KALI)
+================================================
+Di Google Apps Script, jalankan fungsi: setupSesi()
+Lalu buka URL QR yang muncul di log → scan pakai WA
+
+================================================
+CATATAN PENTING:
+================================================
+- Komputer HARUS menyala selama bot dipakai
+- Jika komputer restart, jalankan start-gateway.bat lagi
+- URL Cloudflare bisa berubah tiap kali restart tunnel
+  (simpan URL baru ke Google Apps Script)
+- Sesi WA tersimpan di folder "data/sessions/"
+  dan tidak perlu scan QR ulang selama folder itu ada
+================================================

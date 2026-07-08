@@ -1,0 +1,55 @@
+~/wa-api-gateway $ git pull origin main
+remote: Enumerating objects: 49, done.
+remote: Counting objects: 100% (49/49), done.
+remote: Compressing objects: 100% (22/22), done.
+remote: Total 44 (delta 22), reused 44 (delta 22), pack-reused 0 (from 0)
+Unpacking objects: 100% (44/44), 1.57 MiB | 2.35 MiB/s, done.
+From https://github.com/agussaputra060504-cyber/wa-api-gateway
+ * branch            main       -> FETCH_HEAD
+   20b1d4c..2cead91  main       -> origin/main
+Updating 20b1d4c..2cead91
+Fast-forward
+ .gitignore                                                                 |     1 -
+ artifacts/api-server/dist/index.mjs                                        | 37887 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ artifacts/api-server/dist/index.mjs.map                                    |     7 +
+ artifacts/api-server/dist/pino-file.mjs                                    |  4350 ++++++++
+ artifacts/api-server/dist/pino-file.mjs.map                                |     7 +
+ artifacts/api-server/dist/pino-pretty.mjs                                  |  3312 ++++++
+ artifacts/api-server/dist/pino-pretty.mjs.map                              |     7 +
+ artifacts/api-server/dist/pino-worker.mjs                                  |  4706 +++++++++
+ artifacts/api-server/dist/pino-worker.mjs.map                              |     7 +
+ artifacts/api-server/dist/thread-stream-worker.mjs                         |   228 +
+ artifacts/api-server/dist/thread-stream-worker.mjs.map                     |     7 +
+ attached_assets/WhatsApp_Image_2026-07-08_at_6.56.37_AM_1783468610661.jpeg |   Bin 0 -> 97851 bytes
+ attached_assets/WhatsApp_Image_2026-07-08_at_7.20.27_AM_1783470038948.jpeg |   Bin 0 -> 65318 bytes
+ attached_assets/WhatsApp_Image_2026-07-08_at_7.23.26_AM_1783470213721.jpeg |   Bin 0 -> 73741 bytes
+ attached_assets/WhatsApp_Image_2026-07-08_at_7.26.48_AM_1783470414966.jpeg |   Bin 0 -> 76969 bytes
+ attached_assets/WhatsApp_Image_2026-07-08_at_7.28.40_AM_1783470531530.jpeg |   Bin 0 -> 85831 bytes
+ attached_assets/WhatsApp_Image_2026-07-08_at_7.31.24_AM_1783470692529.jpeg |   Bin 0 -> 119713 bytes
+ attached_assets/image_1783467892366.png                                    |   Bin 0 -> 164194 bytes
+ 18 files changed, 50518 insertions(+), 1 deletion(-)
+ create mode 100644 artifacts/api-server/dist/index.mjs
+ create mode 100644 artifacts/api-server/dist/index.mjs.map
+ create mode 100644 artifacts/api-server/dist/pino-file.mjs
+ create mode 100644 artifacts/api-server/dist/pino-file.mjs.map
+ create mode 100644 artifacts/api-server/dist/pino-pretty.mjs
+ create mode 100644 artifacts/api-server/dist/pino-pretty.mjs.map
+ create mode 100644 artifacts/api-server/dist/pino-worker.mjs
+ create mode 100644 artifacts/api-server/dist/pino-worker.mjs.map
+ create mode 100644 artifacts/api-server/dist/thread-stream-worker.mjs
+ create mode 100644 artifacts/api-server/dist/thread-stream-worker.mjs.map
+ create mode 100644 attached_assets/WhatsApp_Image_2026-07-08_at_6.56.37_AM_1783468610661.jpeg
+ create mode 100644 attached_assets/WhatsApp_Image_2026-07-08_at_7.20.27_AM_1783470038948.jpeg
+ create mode 100644 attached_assets/WhatsApp_Image_2026-07-08_at_7.23.26_AM_1783470213721.jpeg
+ create mode 100644 attached_assets/WhatsApp_Image_2026-07-08_at_7.26.48_AM_1783470414966.jpeg
+ create mode 100644 attached_assets/WhatsApp_Image_2026-07-08_at_7.28.40_AM_1783470531530.jpeg
+ create mode 100644 attached_assets/WhatsApp_Image_2026-07-08_at_7.31.24_AM_1783470692529.jpeg
+ create mode 100644 attached_assets/image_1783467892366.png
+~/wa-api-gateway $ PORT=3000 node artifacts/api-server/dist/index.mjs 2>&1
+
+node:internal/event_target:1118
+  process.nextTick(() => { throw err; });
+                           ^
+Error: Cannot find module '/home/runner/workspace/artifacts/api-server/dist/thread-stream-worker.mjs'
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1519:15)
+    at wrapResolveFilename

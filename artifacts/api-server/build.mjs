@@ -29,8 +29,6 @@ async function buildAll() {
     // - use path traversal to read files (e.g. @google-cloud/secret-manager loads sibling .proto files)
     external: [
       "*.node",
-      "@whiskeysockets/baileys",
-      "@hapi/boom",
       "sharp",
       "better-sqlite3",
       "sqlite3",
@@ -55,7 +53,6 @@ async function buildAll() {
       "handlebars",
       "knex",
       "typeorm",
-      "protobufjs",
       "onnxruntime-node",
       "@tensorflow/*",
       "@prisma/client",
